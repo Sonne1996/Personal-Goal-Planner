@@ -50,6 +50,17 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Expected result: distinguish planning, source organization, and automated checks; explain why passing CI does not yet mean a runnable planner exists.
 - Evidence: no independent practice observed or reported. Runnable setup remains issue #3.
 
+## Issue #8 — Kanban delivery stages
+
+- Issue: https://github.com/Sonne1996/Personal-Goal-Planner/issues/8
+- Board: https://github.com/users/Sonne1996/projects/3/views/1
+- Status: explained; independent practice pending.
+- Concept: an issue holds the work description and acceptance criteria. Its board card shows delivery Status: Backlog, Ready, In progress, or Done. Labels preserve issue-list filtering and track learning separately.
+- Coordination: moving a card, changing an issue label, and closing an issue are separate operations. Agents maintain these together. A blocker uses `status:blocked` while the card stays in its current lane; no fifth stage is needed.
+- Exercise: open a Backlog card and identify what would make it Ready. Then open a Done card and compare its closed issue state with its learning label. Explain why delivery can be complete while independent practice remains pending.
+- Expected result: distinguish readiness, active work, delivery, and learning evidence without using Done to claim mastery.
+- Evidence: no independent practice observed or reported.
+
 ## Entry template
 
 ### Issue #N — Concept
