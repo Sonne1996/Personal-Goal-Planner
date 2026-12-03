@@ -4,7 +4,7 @@
 
 This project has two equal goals: build a useful personal goal planner and help the user learn React, Spring Boot, and databases. Delivering code without supporting understanding does not satisfy the project goal.
 
-Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant ticket in `TICKETS.md`, and relevant entries in `LEARNING.md`. Read `NOTES.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
+Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant GitHub Issue, and relevant entries in `LEARNING.md`. `TICKETS.md` contains navigation and legacy ticket links only. Read `NOTES.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
 
 Keep these files current when decisions change. Do not claim planned features are implemented.
 
@@ -33,15 +33,16 @@ Keep these files current when decisions change. Do not claim planned features ar
 
 ## Ticket workflow
 
-Use `TICKETS.md` as the simple local planning system. Do not introduce an external ticket service unless requested.
+Use [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues) as the source of truth for planning. The user explicitly requested GitHub-based tickets. Do not maintain a competing Markdown status board. See `docs/development-workflow.md` for the workflow and `.github/ISSUE_TEMPLATE/` for templates.
 
-- Give tickets stable sequential IDs: `PGP-001`, `PGP-002`, and so on. Never reuse an ID.
+- Use GitHub-assigned issue numbers for new work (`#6`, for example). Preserve legacy `PGP-001` through `PGP-005` references but do not allocate new PGP IDs.
 - Before substantial work, create or select a ticket with a concrete outcome, scope, acceptance criteria, and learning objective. A clear user request authorizes creating the corresponding ticket without another permission step.
 - Keep one implementation ticket active at a time by default. Split work that would introduce too many concepts or unrelated changes.
-- Delivery states: `backlog`, `ready`, `in-progress`, `blocked`, `done`. Record the reason for a blocked ticket.
-- Track learning separately: `pending`, `explained`, `practicing`, `demonstrated`, or `not-applicable` with a reason. A delivered feature may still have pending practice; keep that visible.
-- Mark delivery done only when acceptance criteria are met, relevant checks are recorded, and the explanation/exercise is recorded where applicable. Record unresolved follow-ups as tickets rather than hiding them.
-- Keep completed tickets for history. Update the board and detailed ticket together.
+- Open issues have exactly one `status:*` label: `backlog`, `ready`, `in-progress`, or `blocked`. Record the reason for a blocker. Close delivered issues as completed and remove their delivery labels; close abandoned work as not planned with an explanation.
+- Track learning separately with exactly one `learning:*` label: `pending`, `explained`, `practicing`, `demonstrated`, or `not-applicable` with a reason. A delivered feature may still have pending practice; keep that visible. Store the detailed exercise and evidence in `LEARNING.md`.
+- Close delivery only when acceptance criteria are met, relevant checks are recorded, and the explanation/exercise is recorded where applicable. Record unresolved follow-ups as issues rather than hiding them.
+- Keep closed issues for history. Link implementation commits and pull requests to their issue. PRs into `dev` use `Refs #N`; close the issue explicitly after verified delivery rather than relying on default-branch automatic closure.
+- If GitHub access is unavailable, report the limitation and preserve a clearly marked draft locally without claiming it is a published ticket. Reconcile it into GitHub when access returns.
 
 ## Git workflow
 
@@ -49,13 +50,13 @@ Target structure:
 
 - `main`: stable, verified milestones and releases.
 - `dev`: integration branch for completed feature slices.
-- `feat/PGP-001-short-name`, `fix/PGP-001-short-name`, or `docs/PGP-001-short-name`: short-lived branches created from `dev` for a ticket. Use the actual ticket ID.
+- `feat/6-short-name`, `fix/6-short-name`, `docs/6-short-name`, or `chore/6-short-name`: short-lived branches created from `dev`, using the actual GitHub issue number. Existing legacy branch names remain valid history.
 
 Inspect Git status and the current branch before edits and Git operations. Preserve unrelated user changes. Do not reset, discard, or rewrite existing work to obtain a clean tree.
 
 Normal flow: ticket branch -> checks and review of diff -> `dev` -> release checks -> `main` -> annotated version tag. Use ordinary merges; avoid routine rebasing of shared history. No dedicated release branches are needed initially. Urgent fixes started from `main` must also be merged into `dev`.
 
-Use focused commits such as `feat(PGP-004): add manual goal completion`. Keep ticket and learning documentation alongside the related change. Do not commit secrets or unrelated files.
+Use focused commits such as `feat: add manual goal completion (#4)`. Update the GitHub Issue and keep relevant learning documentation alongside the change. Do not commit secrets or unrelated files.
 
 Branch creation and local edits are part of authorized implementation. Commit, merge, tag, and push when requested or covered by explicit standing authorization; do not assume a coding request includes publication or release. Prepare a concrete diff and checks before seeking any necessary approval. Never force-push, delete remote branches, or rewrite published tags without explicit authorization.
 
