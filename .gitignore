@@ -1,0 +1,32 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.key
+*.p12
+*.pfx
+.aws/
+
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+target/
+build/
+.gradle/
+*.log
+
+# Local database storage (keep migrations tracked)
+/.local/
+/data/
+/postgres-data/
+
+# Editor and OS files
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Practice projects belong outside this repository
+/playground/

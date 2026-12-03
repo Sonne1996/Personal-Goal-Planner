@@ -1,0 +1,42 @@
+# Learning record
+
+This record tracks understanding separately from implemented features. Agents must not infer mastery from code they generated. The playground code stays outside this repository; exercise descriptions and learning notes belong here.
+
+Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-applicable` only with a reason. Demonstrated means supported by the user's report or observed independent work; it does not imply permanent mastery.
+
+## PGP-001 — Project workflow
+
+- Status: explained in the project documents; independent practice pending.
+- Concepts: a ticket describes an outcome; a branch isolates work; `dev` collects completed slices; `main` holds stable milestones; a version tag identifies a released commit. Delivery and learning have separate statuses.
+- Reference: `AGENTS.md`, especially Learning workflow, Git workflow, and Versions and releases.
+- Exercise: when Git is set up, describe where a new feature branch starts, where it merges, and which commit receives a release tag. Then practice a small change in a separate practice repository under PGP-002.
+- Expected result: distinguish a working branch from a fixed release tag and follow the path from planned change to stable milestone.
+- Evidence: no independent work or understanding claim recorded yet.
+- Next step: apply these concepts during PGP-002.
+
+## PGP-002 — Local Git foundations
+
+- Status: explained; independent practice pending.
+- Working tree: the files being edited in this folder. `git diff` shows unstaged changes.
+- Staging: `git add <file>` selects content for the next commit. `git diff --cached` previews it.
+- Commit: a saved snapshot of staged content with a message and identifier.
+- Branch: a movable name pointing to a commit. `main` and `dev` initially point to the same bootstrap commit; new work will use ticket branches from `dev`.
+- Merge: integrates one branch's work into another. No merge was needed for bootstrap.
+- Tag: a named release marker attached to a commit. No version tag exists yet because there is no usable application slice.
+- Remote: a separate repository location such as GitHub. Local history works without one; pushing publishes local commits to the configured remote.
+- Exercise: run `git status`, `git branch`, and `git log --oneline --all --decorate` here. Predict which branches refer to the same commit, then compare the output. Practice editing, staging, and committing a small file in a separate practice repository.
+- Expected result: identify the current branch, distinguish unsaved Git changes from committed history, and explain why a GitHub repository is not required for local commits.
+- Evidence: no independent practice observed or reported yet.
+
+## Entry template
+
+### PGP-NNN — Concept
+
+- Status:
+- What the feature introduced:
+- Explanation and relevant code locations:
+- Independent exercise:
+- Expected behavior and how to check it:
+- Hints, if useful:
+- Evidence from the user or observed work:
+- Remaining questions and next practice:
