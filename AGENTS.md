@@ -4,7 +4,7 @@
 
 This project has two equal goals: build a useful personal goal planner and help the user learn React, Spring Boot, and databases. Delivering code without supporting understanding does not satisfy the project goal.
 
-Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant GitHub Issue, and relevant entries in `LEARNING.md`. `TICKETS.md` contains navigation and legacy ticket links only. Read `NOTES.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
+Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant GitHub Issue and its Kanban status, and relevant entries in `LEARNING.md`. `TICKETS.md` contains navigation and legacy ticket links only. Read `NOTES.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
 
 Keep these files current when decisions change. Do not claim planned features are implemented.
 
@@ -33,12 +33,13 @@ Keep these files current when decisions change. Do not claim planned features ar
 
 ## Ticket workflow
 
-Use [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues) as the source of truth for planning. The user explicitly requested GitHub-based tickets. Do not maintain a competing Markdown status board. See `docs/development-workflow.md` for the workflow and `.github/ISSUE_TEMPLATE/` for templates.
+Use [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues) for scope, acceptance criteria, dependencies, and completion evidence. Use the [Kanban board](https://github.com/users/Sonne1996/projects/3/views/1) as the authoritative delivery view: **Backlog → Ready → In progress → Done**. Do not maintain a competing Markdown status board. See `docs/development-workflow.md` for the workflow and `.github/ISSUE_TEMPLATE/` for templates.
 
 - Use GitHub-assigned issue numbers for new work (`#6`, for example). Preserve legacy `PGP-001` through `PGP-005` references but do not allocate new PGP IDs.
 - Before substantial work, create or select a ticket with a concrete outcome, scope, acceptance criteria, and learning objective. A clear user request authorizes creating the corresponding ticket without another permission step.
 - Keep one implementation ticket active at a time by default. Split work that would introduce too many concepts or unrelated changes.
-- Open issues have exactly one `status:*` label: `backlog`, `ready`, `in-progress`, or `blocked`. Record the reason for a blocker. Close delivered issues as completed and remove their delivery labels; close abandoned work as not planned with an explanation.
+- Add new project issues to the Kanban board and set their Status. Keep open-issue labels synchronized: Backlog uses `status:backlog`, Ready uses `status:ready`, and In progress uses `status:in-progress`. Board changes and label changes are separate operations; agents must maintain both, and must not assume automatic synchronization or automatic addition of issues.
+- For a blocked issue, keep its current board lane and replace its delivery label with `status:blocked`; record the blocker. Restore the label matching its lane when unblocked. Close delivered issues as completed, move them to Done, and remove delivery labels. Close abandoned work as not planned with an explanation and archive its board item rather than treating it as delivered.
 - Track learning separately with exactly one `learning:*` label: `pending`, `explained`, `practicing`, `demonstrated`, or `not-applicable` with a reason. A delivered feature may still have pending practice; keep that visible. Store the detailed exercise and evidence in `LEARNING.md`.
 - Close delivery only when acceptance criteria are met, relevant checks are recorded, and the explanation/exercise is recorded where applicable. Record unresolved follow-ups as issues rather than hiding them.
 - Keep closed issues for history. Link implementation commits and pull requests to their issue. PRs into `dev` use `Refs #N`; close the issue explicitly after verified delivery rather than relying on default-branch automatic closure.

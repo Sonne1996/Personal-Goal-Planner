@@ -10,6 +10,7 @@ Current state: planning documents, GitHub workflow, and a dependency-free folder
 - [Original notes](NOTES.md): the original project idea.
 - [Agent instructions](AGENTS.md): implementation and learning expectations.
 - [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues): authoritative ticket system.
+- [Kanban board](https://github.com/users/Sonne1996/projects/3/views/1): Backlog → Ready → In progress → Done.
 - [Ticket migration index](TICKETS.md): links from the original ticket IDs.
 - [Learning record](LEARNING.md): explanations, exercises, and evidence of understanding.
 - [Project structure](docs/architecture.md): folder purposes and future feature organization.
