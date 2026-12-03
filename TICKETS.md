@@ -10,7 +10,7 @@ This file is the planning board and ticket record. See `AGENTS.md` for the workf
 | PGP-002 | Initialize Git and branch workflow | done | explained | PGP-001 |
 | PGP-003 | Set up application development and learning playground | backlog | pending | PGP-002 |
 | PGP-004 | Build the first persistent goal-planning slice | backlog | pending | PGP-003 |
-| PGP-005 | Preserve original notes and connect GitHub | blocked | explained | PGP-002 |
+| PGP-005 | Preserve original notes and connect GitHub | done | explained | PGP-002 |
 
 ## PGP-001 — Establish agent, planning, and learning conventions
 
@@ -72,16 +72,16 @@ This file is the planning board and ticket record. See `AGENTS.md` for the workf
 
 ## PGP-005 — Preserve original notes and connect GitHub
 
-- Delivery: blocked on fetching the remote; local rename completed.
+- Delivery: done.
 - Learning: explained; independent practice pending.
 - Outcome: preserve the original local README as `NOTES.md` and retain the separately created GitHub README when combining histories.
 - Acceptance: original notes preserved unchanged, references updated, remote history fetched and combined without overwriting either document or rewriting published history.
 - Completed locally: renamed the file and updated references; configured `origin` as `https://github.com/Sonne1996/Personal-Goal-Planner.git`.
-- Blocker: fetch reports `mismatched algorithms: client sha1; server sha256`; retrying protocol version 0 also reports an unsupported object format. No remote history has been merged or pushed.
-- Validation: inspect the rename diff and confirm the notes match the original committed README. No application tests apply.
+- Resolution: the user recreated the GitHub repository using SHA-1. Fetch succeeded, and its initial commit was merged with the independent local history without conflicts or force-pushing. The GitHub README and local notes are both preserved.
+- Validation: verified the original notes' Git object hash against the original README; inspected the remote file tree and README; checked the merged diff and branch history. No application tests apply.
 - Learning objective: distinguish configuring a remote from fetching and merging its history.
 - Exercise: inspect `git remote -v` and `git log --oneline --all --decorate`; a configured remote alone does not mean its commits are available locally.
-- Next step: resolve the Git transport/object-format issue, inspect the remote branch and README, then integrate the histories without force-pushing.
+- Handoff: publish the combined setup on `main` and `dev`, verify remote branch hashes, and continue with PGP-003. No release tag is needed for this documentation milestone.
 
 ## Template for a new ticket
 

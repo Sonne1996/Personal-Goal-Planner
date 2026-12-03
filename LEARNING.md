@@ -32,7 +32,8 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 
 - Status: explained; independent practice pending.
 - Concept: adding `origin` only saves a repository URL. Fetch downloads remote history; merge integrates it; push publishes local history. These are separate operations.
-- Current example: the URL is configured, but fetching failed with an object-format mismatch, so no remote README is available locally yet. The original local README is preserved as `NOTES.md`.
+- Current example: the first fetch failed because local Git used SHA-1 and the original remote used SHA-256. After the user recreated the remote with SHA-1, fetching succeeded. The independent local and remote histories were combined with a merge commit; the GitHub README and original local `NOTES.md` both remain.
+- A merge commit can have two parents, preserving both histories. `--allow-unrelated-histories` was needed for this one-time bootstrap because the repositories were initialized independently; it is not part of the normal feature workflow.
 - Exercise: compare `git remote -v` with `git log --oneline --all --decorate`. Check whether remote-tracking branches actually exist rather than inferring synchronization from the URL.
 - Expected result: explain why a configured remote does not prove that either repository contains the other's commits.
 - Evidence: no independent practice observed or reported.

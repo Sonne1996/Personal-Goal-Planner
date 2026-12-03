@@ -59,7 +59,7 @@ Use focused commits such as `feat(PGP-004): add manual goal completion`. Keep ti
 
 Branch creation and local edits are part of authorized implementation. Commit, merge, tag, and push when requested or covered by explicit standing authorization; do not assume a coding request includes publication or release. Prepare a concrete diff and checks before seeking any necessary approval. Never force-push, delete remote branches, or rewrite published tags without explicit authorization.
 
-The local repository was initialized under PGP-002 with `main` and `dev`. No remote or release tag was configured during bootstrap. Inspect the actual Git state rather than assuming it still matches this initial setup.
+The local repository was initialized under PGP-002 with `main` and `dev`. PGP-005 connects `origin` to `https://github.com/Sonne1996/Personal-Goal-Planner.git` and combines the local history with the GitHub README. Both repositories use SHA-1. No release tag was created for this documentation setup. Inspect the actual Git state rather than assuming it still matches this setup.
 
 ## Versions and releases
 
