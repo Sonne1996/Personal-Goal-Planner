@@ -1,0 +1,43 @@
+name: Task or feature
+description: Plan a small deliverable and its learning objective.
+labels: ["status:backlog", "learning:pending"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should the user be able to do when this is finished?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and exclusions
+      description: Keep the work small. State what belongs in a later issue.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List observable results as Markdown checkboxes.
+      placeholder: "- [ ] A concrete behavior works and can be checked."
+    validations:
+      required: true
+  - type: textarea
+    id: learning
+    attributes:
+      label: Learning objective and independent exercise
+      description: Name the concept, a small playground exercise, and how to check the result. Explain if learning is not applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and open decisions
+      description: Link related issues and record questions that affect implementation.
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: Describe relevant checks without claiming they have already passed.

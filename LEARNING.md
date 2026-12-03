@@ -38,9 +38,21 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Expected result: explain why a configured remote does not prove that either repository contains the other's commits.
 - Evidence: no independent practice observed or reported.
 
+## Issue #6 — GitHub planning, CI, and the project skeleton
+
+- Issue: https://github.com/Sonne1996/Personal-Goal-Planner/issues/6
+- Status: explained; independent practice pending.
+- Planning: GitHub Issues now hold scope and delivery state. Legacy tickets map to issues #1–#5. Labels distinguish delivery from learning, so closing an issue does not claim the exercise has been completed.
+- Structure: `backend/src/main` contains future Java application code/resources; `backend/src/test` contains tests/resources. `frontend/src/features` groups feature UI and local logic, while `components` holds genuinely shared UI. `infra/docker` is reserved for container configuration. `.gitkeep` files let Git retain empty directories and have no runtime effect.
+- CI: a GitHub event starts a workflow; a hosted runner checks out the source and calls the same PowerShell script that can run locally. Current checks cover Git whitespace/conflict markers and accidentally tracked ignored files, not application behavior. No dependencies or build manifests have been added.
+- References: `docs/architecture.md`, `docs/development-workflow.md`, `.github/workflows/ci.yml`, and `scripts/README.md`.
+- Exercise: locate issue #6 and its Actions run. Identify the trigger, runner, and check command. Run `pwsh -File scripts/check-repository.ps1` locally. Explain where a goal form, Java domain rule, backend test fixture, and Docker configuration would go.
+- Expected result: distinguish planning, source organization, and automated checks; explain why passing CI does not yet mean a runnable planner exists.
+- Evidence: no independent practice observed or reported. Runnable setup remains issue #3.
+
 ## Entry template
 
-### PGP-NNN — Concept
+### Issue #N — Concept
 
 - Status:
 - What the feature introduced:

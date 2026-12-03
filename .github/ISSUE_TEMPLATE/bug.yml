@@ -1,0 +1,33 @@
+name: Bug report
+description: Describe incorrect behavior and how to reproduce it.
+labels: ["bug", "status:backlog", "learning:pending"]
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and evidence
+      description: Include relevant version, browser, and logs. Remove secrets and personal data.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: What observable result will show the bug is fixed?
+    validations:
+      required: true
+  - type: textarea
+    id: learning
+    attributes:
+      label: Learning objective
+      description: Record the debugging concept and a small exercise, or explain why learning is not applicable. The cause may still be unknown.
