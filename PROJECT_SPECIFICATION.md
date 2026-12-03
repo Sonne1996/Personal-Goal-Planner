@@ -2,7 +2,7 @@
 
 Status: planned project. This document describes the intended application, not completed implementation.
 
-Based on the README and the project clarification discussion of 3 December 2026. The README remains the original idea; this document collects the clarified requirements and the questions still to be answered.
+Based on the original notes and the project clarification discussion of 3 December 2026. `NOTES.md` (originally the local README) preserves the original idea; this document collects the clarified requirements and the questions still to be answered. The README created on GitHub is a separate document.
 
 ## 1. What I want to build
 

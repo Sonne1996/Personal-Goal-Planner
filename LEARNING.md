@@ -28,6 +28,15 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Expected result: identify the current branch, distinguish unsaved Git changes from committed history, and explain why a GitHub repository is not required for local commits.
 - Evidence: no independent practice observed or reported yet.
 
+## PGP-005 — Remote configuration versus synchronization
+
+- Status: explained; independent practice pending.
+- Concept: adding `origin` only saves a repository URL. Fetch downloads remote history; merge integrates it; push publishes local history. These are separate operations.
+- Current example: the URL is configured, but fetching failed with an object-format mismatch, so no remote README is available locally yet. The original local README is preserved as `NOTES.md`.
+- Exercise: compare `git remote -v` with `git log --oneline --all --decorate`. Check whether remote-tracking branches actually exist rather than inferring synchronization from the URL.
+- Expected result: explain why a configured remote does not prove that either repository contains the other's commits.
+- Evidence: no independent practice observed or reported.
+
 ## Entry template
 
 ### PGP-NNN — Concept

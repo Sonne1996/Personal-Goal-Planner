@@ -4,7 +4,7 @@
 
 This project has two equal goals: build a useful personal goal planner and help the user learn React, Spring Boot, and databases. Delivering code without supporting understanding does not satisfy the project goal.
 
-Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant ticket in `TICKETS.md`, and relevant entries in `LEARNING.md`. Read `README.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
+Before working, read this file, `PROJECT_SPECIFICATION.md`, the relevant ticket in `TICKETS.md`, and relevant entries in `LEARNING.md`. Read `NOTES.md` for the original vision when needed. The specification distinguishes confirmed requirements from proposals and open questions; do not silently turn proposals into requirements. Current explicit user instructions take precedence over these project conventions.
 
 Keep these files current when decisions change. Do not claim planned features are implemented.
 
