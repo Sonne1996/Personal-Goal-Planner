@@ -1,6 +1,6 @@
-# Step 1: the planner database
+# Local database operating guide
 
-This step starts only PostgreSQL. React, Spring Boot, application tables, migrations, and the independent learning database come later under issue #3. The concrete database setup is tracked in issue #10.
+This guide covers running and troubleshooting the planner PostgreSQL service. For the explanation and exercise, use [learning step 1](../learning/01-docker-postgresql.md). For resource names and environment separation, use [local environments](../architecture/local-environments.md). Runtime setup continues under issue #3; the database was introduced in issue #10.
 
 Docker Desktop must be running with Linux containers. Use a new PowerShell terminal after installing Docker so that `docker` and its credential helper are on PATH. Run the following commands from the repository root.
 
@@ -16,24 +16,6 @@ docker compose ps
 The script creates `.env` with a random password, and leaves an existing `.env` unchanged. Git ignores this file. `.env.example` documents the required variable but intentionally contains no working password.
 
 `config --quiet` validates the resolved Compose configuration without displaying the password. `up` creates or starts the database; `-d` runs it in the background, and `--wait` waits for its health check. In Docker Desktop, look for project **goal-planner** and its **db** service.
-
-## What the Compose file means
-
-| Setting | Purpose |
-| --- | --- |
-| `name: goal-planner` | Groups this environment's container, network, and volume |
-| `services.db` | Names the database service; a future backend on the same Compose network can use hostname `db` |
-| `image` | Uses the official PostgreSQL 18 Debian Bookworm image, pinned by digest so a later pull resolves to the same image |
-| `environment` | Gives the image its initial database name, user, and password |
-| `127.0.0.1:5433:5432` | Windows loopback address, Windows port, then container port |
-| `postgres-data:/var/lib/postgresql` | Attaches persistent storage at the correct parent path for PostgreSQL 18 |
-| `healthcheck` | Uses `pg_isready` to check that the server accepts connections |
-
-An **image** is the packaged template. A **container** is an instance created from it. A **volume** stores data outside the container's disposable filesystem. A **port mapping** connects a Windows address to the container's listening port.
-
-The volume is named `goal-planner_postgres-data` by Compose. It lives in Docker-managed storage, not in the Git repository. Recreating the container reattaches this volume. A named volume is persistent storage, not a backup.
-
-The future learning environment will use a different Compose project, volume, and Windows port. Do not share this database's volume with it. No learning environment is created by this step.
 
 ## Connect
 
@@ -70,14 +52,22 @@ The initialization variables apply when the data directory is empty. Editing `.e
 
 The image digest is pinned intentionally. Updating PostgreSQL requires an explicit image update and validation. A major version upgrade also needs a database migration plan; changing the image tag alone is insufficient. Switching Docker Desktop backends uses a separate storage environment, so the same named volume in another backend is not this volume.
 
-## Independent exercise
+## Docker command not found on Windows
 
-1. Find the `db` container and `goal-planner_postgres-data` volume in Docker Desktop.
-2. Run `docker compose ps` and compare its port mapping with the table above.
-3. Stop and restart the service with the commands above.
-4. Explain why the database still exists and why the Windows port differs from the container port.
+If the terminal was open before Docker Desktop was installed, it may still have the old PATH. Restart the terminal's parent application, such as VS Code, then open a new terminal.
 
-Expected result: the service returns to healthy and `SELECT current_database();` still returns `planner`. The independent learning database is the next step; exercise completion has not been assumed.
+For this machine's per-user installation, this temporary fix updates only the current PowerShell session:
+
+```powershell
+$env:Path = "$env:LOCALAPPDATA\Programs\DockerDesktop\resources\bin;$env:Path"
+docker version
+```
+
+Use that path only if Docker is installed there. An all-users installation may use a different location. PATH tells the shell where to look for executables; a running Docker Desktop window does not automatically refresh an existing terminal's environment.
+
+## Learn and practice
+
+Use [step 1: Docker and PostgreSQL](../learning/01-docker-postgresql.md) for concepts, guided inspection, and the independent exercise. Record actual practice in [the learning progress log](../learning/progress.md).
 
 ## References
 

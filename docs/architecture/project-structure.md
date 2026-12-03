@@ -22,7 +22,11 @@ frontend/
     styles/          Shared styling
 infra/
   docker/            Future container and service configuration
-docs/                Development explanations and architecture decisions
+docs/
+  architecture/      Requirements, structure, and design decisions
+  development/       Operating guides and contribution workflow
+  learning/          Lessons, exercises, and learning evidence
+  history/           Original notes and legacy ticket references
 ```
 
 The empty `.gitkeep` files let Git preserve these directories. They have no runtime meaning and can be removed when real files occupy their directories.
@@ -39,12 +43,14 @@ Tests should follow the organization of the code they exercise. The Java `main` 
 
 ## Database and local development
 
-The root `compose.yaml` defines the planner's PostgreSQL 18 service, bound to Windows loopback port 5433, with a named data volume. No application tables or migrations have been created. See [the database setup guide](local-database.md). Add schema migration files in the location appropriate to the selected migration tool. Keep database data and credentials outside tracked source files.
+The root `compose.yaml` defines the planner's PostgreSQL 18 service, bound to Windows loopback port 5433, with a named data volume. No application tables or migrations have been created. See [the database setup guide](../development/database.md). Add schema migration files in the location appropriate to the selected migration tool. Keep database data and credentials outside tracked source files.
 
 `infra/docker/` reserves a home for future custom Dockerfiles and supporting container configuration. The top-level Compose entry point stays at the repository root so routine commands are short. The frontend/backend reload workflow will be decided during their setup.
 
 The learning playground will live beside this repository, with independent application code and separate database data. It can recreate the planner's schema structure when useful for practice.
 
-## Learning exercise
+## Related documentation
 
-Before implementing a feature, explain where you would put its form, a shared button, its backend business rule, a backend test fixture, and container configuration. Then sketch the same layout in the separate playground. Check your choices against this document and explain which files belong to the feature and which are shared. Creating the skeleton does not demonstrate that these distinctions are understood yet.
+- [Local environments](local-environments.md): implemented database resources and the planned learning environment.
+- [Repository practice](../learning/repository-basics.md): exercises for understanding the structure.
+- [Five-step learning path](../learning/README.md): the setup sequence and available lessons.
