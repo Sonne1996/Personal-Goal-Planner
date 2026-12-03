@@ -61,6 +61,18 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Expected result: distinguish readiness, active work, delivery, and learning evidence without using Done to claim mastery.
 - Evidence: no independent practice observed or reported.
 
+## Issue #10 — PostgreSQL, Compose, ports, and volumes
+
+- Issue: https://github.com/Sonne1996/Personal-Goal-Planner/issues/10
+- Status: explained; independent practice pending.
+- Concept: the image supplies PostgreSQL; Compose starts a container from it. Windows port 5433 forwards to container port 5432. The named volume preserves database files independently of the container's lifetime.
+- Files: `compose.yaml`, `scripts/init-local-db.ps1`, and `docs/local-database.md`. `.env` is local and ignored; the image digest is pinned for repeatability.
+- Validation: PostgreSQL 18.7 reached healthy; authenticated TCP SQL inside the container and from the existing Windows psql client through port 5433 passed. A temporary database and test row survived forced container recreation; the verification database was removed afterward. The planner database has no application tables yet.
+- Important distinction: `pg_isready` tests readiness, not the correctness of credentials. `docker compose exec db psql` without `-h` uses the container's local socket. Changing initialization variables does not modify an already-initialized database.
+- Exercise: find the container and volume in Docker Desktop, inspect the port mapping, stop/start the service, and explain why the database remains. Use the commands in the guide. Build the separate learning database in the next step.
+- Expected result: distinguish image, container, volume, and host/container ports; explain why replacing a container is different from deleting its storage.
+- Evidence: agent verification passed; no independent practice observed or reported.
+
 ## Entry template
 
 ### Issue #N — Concept

@@ -1,6 +1,6 @@
 # Project structure
 
-This is the folder skeleton for the planned application. There are no application dependencies, build manifests, running services, or implemented features yet. Build tooling, Java package names, JavaScript versus TypeScript, and migration tooling remain to be selected.
+The frontend and backend remain folder skeletons, without application dependencies or build manifests. The root `compose.yaml` now runs the planner PostgreSQL database. Build tooling, Java package names, JavaScript versus TypeScript, and migration tooling remain to be selected.
 
 ```text
 backend/
@@ -39,9 +39,9 @@ Tests should follow the organization of the code they exercise. The Java `main` 
 
 ## Database and local development
 
-PostgreSQL is part of the intended stack, but no schema or database service has been created. Add schema migration files in the location appropriate to the selected migration tool. Keep database data and credentials outside tracked source files.
+The root `compose.yaml` defines the planner's PostgreSQL 18 service, bound to Windows loopback port 5433, with a named data volume. No application tables or migrations have been created. See [the database setup guide](local-database.md). Add schema migration files in the location appropriate to the selected migration tool. Keep database data and credentials outside tracked source files.
 
-`infra/docker/` reserves a home for container configuration. It does not commit us to running every development process in a container. The reload workflow will be decided during application setup.
+`infra/docker/` reserves a home for future custom Dockerfiles and supporting container configuration. The top-level Compose entry point stays at the repository root so routine commands are short. The frontend/backend reload workflow will be decided during their setup.
 
 The learning playground will live beside this repository, with independent application code and separate database data. It can recreate the planner's schema structure when useful for practice.
 

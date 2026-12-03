@@ -17,6 +17,12 @@ pwsh -File scripts/check-repository.ps1 -BaseCommit $baseCommit
 
 GitHub Actions runs the same script on every branch push, pull requests targeting `main` or `dev`, and manual dispatch. It fetches the history needed for comparisons. Pull requests compare their base commit to the checked-out merge result; existing-branch pushes compare the previous commit to the new commit. First pushes of a branch and manual runs check the latest commit. A missing comparison commit fails explicitly rather than silently skipping checks.
 
+## Local database credentials
+
+`pwsh -File scripts/init-local-db.ps1` generates a random password in the ignored root `.env` file. It does not overwrite an existing file or print the password. Run it before starting the planner database. See [the database guide](../docs/local-database.md).
+
+CI also runs `docker compose config --quiet` with a dummy password to validate Compose syntax and variable resolution. It does not start PostgreSQL; actual readiness, authentication, and persistence were verified during setup.
+
 ## Extending CI later
 
 Once the application tooling is selected, add actual backend and frontend build/test jobs to `.github/workflows/ci.yml`. Add database integration checks when persistence exists. There are no dependency installation, application build, deployment, or release jobs yet. Successful repository hygiene does not mean the application exists or has passed tests.

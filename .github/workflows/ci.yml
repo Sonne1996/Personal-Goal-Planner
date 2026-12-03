@@ -32,5 +32,10 @@ jobs:
           CI_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: ./scripts/check-repository.ps1
 
+      - name: Validate database Compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-config-validation-only
+        run: docker compose config --quiet
+
       # Add real backend/frontend build and test jobs when their tooling exists.
       # This workflow does not install dependencies, build, deploy, or release.
