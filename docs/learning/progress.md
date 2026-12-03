@@ -2,6 +2,8 @@
 
 This record tracks understanding separately from implemented features. Agents must not infer mastery from code they generated. The playground code stays outside this repository; exercise descriptions and learning notes belong here.
 
+Start with the [five-step learning path](README.md) for available lessons. This log preserves historical explanations and records evidence; earlier entries describe their original implementation stage. Repository file paths mentioned below are relative to the repository root.
+
 Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-applicable` only with a reason. Demonstrated means supported by the user's report or observed independent work; it does not imply permanent mastery.
 
 ## PGP-001 — Project workflow
@@ -32,7 +34,7 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 
 - Status: explained; independent practice pending.
 - Concept: adding `origin` only saves a repository URL. Fetch downloads remote history; merge integrates it; push publishes local history. These are separate operations.
-- Current example: the first fetch failed because local Git used SHA-1 and the original remote used SHA-256. After the user recreated the remote with SHA-1, fetching succeeded. The independent local and remote histories were combined with a merge commit; the GitHub README and original local `NOTES.md` both remain.
+- Current example: the first fetch failed because local Git used SHA-1 and the original remote used SHA-256. After the user recreated the remote with SHA-1, fetching succeeded. The independent local and remote histories were combined with a merge commit; the GitHub README and original local `docs/history/original-notes.md` both remain.
 - A merge commit can have two parents, preserving both histories. `--allow-unrelated-histories` was needed for this one-time bootstrap because the repositories were initialized independently; it is not part of the normal feature workflow.
 - Exercise: compare `git remote -v` with `git log --oneline --all --decorate`. Check whether remote-tracking branches actually exist rather than inferring synchronization from the URL.
 - Expected result: explain why a configured remote does not prove that either repository contains the other's commits.
@@ -45,7 +47,7 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Planning: GitHub Issues now hold scope and delivery state. Legacy tickets map to issues #1–#5. Labels distinguish delivery from learning, so closing an issue does not claim the exercise has been completed.
 - Structure: `backend/src/main` contains future Java application code/resources; `backend/src/test` contains tests/resources. `frontend/src/features` groups feature UI and local logic, while `components` holds genuinely shared UI. `infra/docker` is reserved for container configuration. `.gitkeep` files let Git retain empty directories and have no runtime effect.
 - CI: a GitHub event starts a workflow; a hosted runner checks out the source and calls the same PowerShell script that can run locally. Current checks cover Git whitespace/conflict markers and accidentally tracked ignored files, not application behavior. No dependencies or build manifests have been added.
-- References: `docs/architecture.md`, `docs/development-workflow.md`, `.github/workflows/ci.yml`, and `scripts/README.md`.
+- References: `docs/architecture/project-structure.md`, `docs/development/workflow.md`, `.github/workflows/ci.yml`, and `scripts/README.md`.
 - Exercise: locate issue #6 and its Actions run. Identify the trigger, runner, and check command. Run `pwsh -File scripts/check-repository.ps1` locally. Explain where a goal form, Java domain rule, backend test fixture, and Docker configuration would go.
 - Expected result: distinguish planning, source organization, and automated checks; explain why passing CI does not yet mean a runnable planner exists.
 - Evidence: no independent practice observed or reported. Runnable setup remains issue #3.
@@ -66,12 +68,21 @@ Learning states: `pending`, `explained`, `practicing`, `demonstrated`. Use `not-
 - Issue: https://github.com/Sonne1996/Personal-Goal-Planner/issues/10
 - Status: explained; independent practice pending.
 - Concept: the image supplies PostgreSQL; Compose starts a container from it. Windows port 5433 forwards to container port 5432. The named volume preserves database files independently of the container's lifetime.
-- Files: `compose.yaml`, `scripts/init-local-db.ps1`, and `docs/local-database.md`. `.env` is local and ignored; the image digest is pinned for repeatability.
+- Files: `compose.yaml`, `scripts/init-local-db.ps1`, and `docs/development/database.md`. `.env` is local and ignored; the image digest is pinned for repeatability.
 - Validation: PostgreSQL 18.7 reached healthy; authenticated TCP SQL inside the container and from the existing Windows psql client through port 5433 passed. A temporary database and test row survived forced container recreation; the verification database was removed afterward. The planner database has no application tables yet.
 - Important distinction: `pg_isready` tests readiness, not the correctness of credentials. `docker compose exec db psql` without `-h` uses the container's local socket. Changing initialization variables does not modify an already-initialized database.
 - Exercise: find the container and volume in Docker Desktop, inspect the port mapping, stop/start the service, and explain why the database remains. Use the commands in the guide. Build the separate learning database in the next step.
 - Expected result: distinguish image, container, volume, and host/container ports; explain why replacing a container is different from deleting its storage.
 - Evidence: agent verification passed; no independent practice observed or reported.
+
+## Issue #12 — Finding documentation and learning material
+
+- Issue: https://github.com/Sonne1996/Personal-Goal-Planner/issues/12
+- Status: explained; independent practice pending.
+- Concept: architecture describes what is built and why its parts relate; operating guides tell you how to run it; lessons explain concepts and provide independent practice. The learning path has five setup steps and only links completed teaching material.
+- References: [documentation index](../README.md), [learning path](README.md), and [database lesson](01-docker-postgresql.md).
+- Exercise: find the database's current port mapping in architecture, its start command in development, and its volume explanation in the lesson. Explain why completed setup does not prove completed learning.
+- Evidence: the user approved a five-step learning approach and requested separation of documentation and learning material. Independent understanding has not been demonstrated.
 
 ## Entry template
 

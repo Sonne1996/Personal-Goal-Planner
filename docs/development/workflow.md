@@ -2,7 +2,7 @@
 
 ## GitHub Issues are the ticket system
 
-Use [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues) for scope, acceptance criteria, dependencies, and completion evidence. The [Kanban board](https://github.com/users/Sonne1996/projects/3/views/1) is the authoritative delivery view. `TICKETS.md` is only a navigation and migration index. Do not maintain a second status board in Markdown.
+Use [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues) for scope, acceptance criteria, dependencies, and completion evidence. The [Kanban board](https://github.com/users/Sonne1996/projects/3/views/1) is the authoritative delivery view. `docs/history/ticket-migration.md` is only a navigation and migration index. Do not maintain a second status board in Markdown.
 
 Each new ticket uses GitHub's assigned number, such as `#6`. Legacy `PGP-001` through `PGP-005` remain in the migrated titles so old commits and learning notes still make sense. Do not allocate new PGP numbers.
 
@@ -23,7 +23,7 @@ A blocked issue stays in its existing lane and uses `status:blocked` instead of 
 
 Move an issue to Done and close it as completed only when its acceptance criteria and relevant checks pass. Remove its delivery label. If work is abandoned, close it as not planned, explain why, and archive its board item rather than putting it in Done.
 
-Learning is independent of delivery. Keep one `learning:*` label: `pending`, `explained`, `practicing`, `demonstrated`, or `not-applicable`. Record the reason for the last option. A closed issue can still have practice pending. Put detailed explanations and exercise evidence in `LEARNING.md`, linked from the issue when useful.
+Learning is independent of delivery. Keep one `learning:*` label: `pending`, `explained`, `practicing`, `demonstrated`, or `not-applicable`. Record the reason for the last option. A closed issue can still have practice pending. Put detailed explanations and exercise evidence in `docs/learning/progress.md`, linked from the issue when useful.
 
 The issue templates ask for the outcome, acceptance criteria, and learning objective. Their forms are available after the template files are on the default branch (`main`).
 
@@ -50,11 +50,11 @@ pwsh -File scripts/check-repository.ps1
 
 Git must know about new files before the checker can inspect them; review and stage them first. The checker detects whitespace errors/conflict markers in the relevant diff and tracked files that violate ignore rules. It is not a compiler, a security scanner, or an application test suite. See `scripts/README.md` for comparison rules.
 
-No Java, Node, database, or application dependencies are installed by this workflow. Add real build and test jobs when the application's tooling is chosen. Deployment and automated releases are later work.
+CI also runs `docker compose config --quiet` with a dummy password. It validates configuration without starting the database. No Java, Node, database, or application dependencies are installed by this workflow. Add real build and test jobs when the application's tooling is chosen. Deployment and automated releases are later work.
 
-## Learning exercise
+## Learning material
 
-Open an issue from its Kanban card and compare its board Status, issue state, and learning label. Explain why Done can coexist with `learning:explained` and pending practice. For an implemented issue, find its branch and inspect an Actions run. Identify the event that started the run, the runner, and the command it executed. Explain why a green repository check does not yet prove the planner works.
+Use [repository and workflow practice](../learning/repository-basics.md) for exercises and [the progress record](../learning/progress.md) for evidence of understanding.
 
 ## References
 

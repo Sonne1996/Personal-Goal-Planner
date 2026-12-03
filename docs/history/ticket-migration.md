@@ -14,4 +14,4 @@ Planning now lives in [GitHub Issues](https://github.com/Sonne1996/Personal-Goal
 
 The original descriptions were migrated, including completed work. Historical references in commits and the learning record remain valid through this mapping. New work uses GitHub issue numbers directly, starting with [#6 — GitHub planning and project scaffolding](https://github.com/Sonne1996/Personal-Goal-Planner/issues/6).
 
-Use the task or bug form when creating an issue. See [the development workflow](docs/development-workflow.md) for delivery labels, learning labels, and branch conventions. Detailed practice records remain in [LEARNING.md](LEARNING.md).
+Use the task or bug form when creating an issue. See [the development workflow](../development/workflow.md) for delivery labels, learning labels, and branch conventions. Detailed practice records remain in [the learning progress record](../learning/progress.md).

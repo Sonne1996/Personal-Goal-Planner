@@ -6,16 +6,12 @@ Current state: planning documents, GitHub workflow, frontend/backend folder skel
 
 ## Project guide
 
-- [Project specification](PROJECT_SPECIFICATION.md): requirements, examples, and open decisions.
-- [Original notes](NOTES.md): the original project idea.
+- [Documentation index](docs/README.md): architecture, operating guides, and project history.
+- [Five-step learning path](docs/learning/README.md): Docker/PostgreSQL → learning environment → Spring Boot → React → integration.
+- [Local database guide](docs/development/database.md): start, connect, stop, and troubleshoot.
 - [Agent instructions](AGENTS.md): implementation and learning expectations.
 - [GitHub Issues](https://github.com/Sonne1996/Personal-Goal-Planner/issues): authoritative ticket system.
 - [Kanban board](https://github.com/users/Sonne1996/projects/3/views/1): Backlog → Ready → In progress → Done.
-- [Ticket migration index](TICKETS.md): links from the original ticket IDs.
-- [Learning record](LEARNING.md): explanations, exercises, and evidence of understanding.
-- [Project structure](docs/architecture.md): folder purposes and future feature organization.
-- [Development workflow](docs/development-workflow.md): issues, branches, pull requests, and CI.
-- [Local database setup](docs/local-database.md): start PostgreSQL and understand Compose, ports, and volumes.
 
 ## Layout
 
@@ -25,7 +21,11 @@ compose.yaml Planner database service and persistent volume
 backend/    Java main/test source and resource directories
 frontend/   React source and public-asset directories
 infra/      Future container configuration
-docs/       Architecture and development explanations
+docs/
+  architecture/ Requirements, structure, and environment design
+  development/  Operating guides and contribution workflow
+  learning/     Five-step learning path, lessons, and progress
+  history/      Original notes and legacy ticket references
 scripts/    Repository checks that also run in CI
 ```
 

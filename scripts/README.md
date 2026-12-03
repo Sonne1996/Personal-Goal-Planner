@@ -19,7 +19,7 @@ GitHub Actions runs the same script on every branch push, pull requests targetin
 
 ## Local database credentials
 
-`pwsh -File scripts/init-local-db.ps1` generates a random password in the ignored root `.env` file. It does not overwrite an existing file or print the password. Run it before starting the planner database. See [the database guide](../docs/local-database.md).
+`pwsh -File scripts/init-local-db.ps1` generates a random password in the ignored root `.env` file. It does not overwrite an existing file or print the password. Run it before starting the planner database. See [the database guide](../docs/development/database.md).
 
 CI also runs `docker compose config --quiet` with a dummy password to validate Compose syntax and variable resolution. It does not start PostgreSQL; actual readiness, authentication, and persistence were verified during setup.
 
